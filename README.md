@@ -42,3 +42,4 @@ Latest Easter egg polish: the first three hints now appear beside the moved minu
 
 
 Latest Easter egg update: the existing minus button escapes to three randomized, non-corner viewport positions per cart item. The hint remains readable and its arrow points toward the minus button; “Catch me” appears above the button with a downward arrow. After three escapes, the fourth attempt shows “Okay, okay! You win 😂” and normal quantity changes resume.
+
