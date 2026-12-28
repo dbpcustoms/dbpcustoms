@@ -195,7 +195,23 @@ function filterProducts() {
   });
   $("#emptyState").hidden = visible !== 0;
 }
+// DIRECT WHATSAPP ORDER FOR VINYL STICKERS AND GEL DECALS
+document.querySelectorAll("[data-whatsapp-order]").forEach(button => {
+  button.addEventListener("click", () => {
+    const id = button.dataset.whatsappOrder;
+    const product = products[id];
 
+    if (!product) return;
+
+    const message = `Hi DBP CUSTOMS! I want to order ${product.name} for ${money(product.price)}. Please share the ordering details.`;
+
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener"
+    );
+  });
+});
 document.querySelectorAll("[data-add]").forEach(button => {
   button.addEventListener("click", () => {
     const id = button.dataset.add;
