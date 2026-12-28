@@ -85,7 +85,35 @@ const products = {
     category: "Accessories"
   }
 };
-let cart = [];
+// Shared DBP CUSTOMS cart — saved across all pages.
+const DBP_CART_KEY = "dbp_customs_cart";
+
+function loadDBPCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(DBP_CART_KEY) || "[]");
+
+    if (!Array.isArray(saved)) return [];
+
+    return saved.filter(item =>
+      item &&
+      typeof item.id === "string" &&
+      Number.isFinite(Number(item.qty)) &&
+      Number(item.qty) > 0 &&
+      products[item.id]
+    ).map(item => ({
+      id: item.id,
+      qty: Number(item.qty)
+    }));
+  } catch {
+    return [];
+  }
+}
+
+let cart = loadDBPCart();
+
+function saveDBPCart() {
+  localStorage.setItem(DBP_CART_KEY, JSON.stringify(cart));
+}
 let activeFilter = "all";
 const $ = (selector) => document.querySelector(selector);
 const money = (value) => "₹" + Number(value).toLocaleString("en-IN");
@@ -224,11 +252,13 @@ document.querySelectorAll("[data-add]").forEach(button => {
     if (existing) {
       existing.qty++;
       resetMinusState(existing);
-    } else {
+       } else {
       const item = { id, qty: 1 };
       resetMinusState(item);
       cart.push(item);
     }
+
+    saveDBPCart();
     openCart();
 showToast(`${products[id].name} added to your bag`);
   });
@@ -312,9 +342,15 @@ function renderCart() {
       if (!item) return;
       // Keyboard activation and touch always work normally; proximity escapes never intercept clicks.
       const delta = Number(button.dataset.delta);
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(i => i.id !== button.dataset.qty);
-      renderCart();
+            item.qty += delta;
+
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== button.dataset.qty);
+      }
+
+      saveDBPCart();
+renderCart();
+      
     });
   });
 
