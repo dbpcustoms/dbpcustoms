@@ -338,193 +338,55 @@
       </div>
       <div class="shop-controls">
         <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></label>
-       <div class="filter-buttons category-grid" role="group" aria-label="Shop categories">
+      
+<div class="filter-buttons category-grid" role="group" aria-label="Shop categories">
 
-  <button class="filter category-card active" data-filter="all">
-    <img src="sticker-collection.png" alt="">
-    <span>ALL PRODUCTS</span>
-  </button>
-
-  <button class="filter category-card" data-filter="vinyl-stickers">
-    <img src="sticker-collection.png" alt="">
+  <button class="category-card" type="button"
+    onclick="window.location.href='category.html?category=vinyl-stickers'">
+    <img src="sticker-collection.png" alt="Vinyl Stickers">
     <span>VINYL STICKERS</span>
   </button>
 
-  <button class="filter category-card" data-filter="gel-decals">
-    <img src="sticker-collection.png" alt="">
+  <button class="category-card" type="button"
+    onclick="window.location.href='category.html?category=gel-decals'">
+    <img src="premium-gel-decals.png" alt="Gel Decals">
     <span>GEL DECALS</span>
   </button>
 
-  <button class="filter category-card" data-filter="magnetic-antenna">
-    <img src="magnetic-antenna-new.png" alt="">
+  <button class="category-card" type="button"
+    onclick="window.location.href='category.html?category=magnetic-antenna'">
+    <img src="magnetic-antenna-new.png" alt="Magnetic Antenna">
     <span>MAGNETIC ANTENNA</span>
   </button>
 
-  <button class="filter category-card" data-filter="car-hangings">
-    <img src="ak47-car-hanging.png" alt="">
+  <button class="category-card" type="button"
+    onclick="window.location.href='category.html?category=car-hangings'">
+    <img src="ak47-car-hanging.png" alt="Car Hangings">
     <span>CAR HANGINGS</span>
   </button>
 
-  <button class="filter category-card" data-filter="number-plates">
-    <img src="bold-style-plate.png" alt="">
+  <button class="category-card" type="button"
+    onclick="window.location.href='category.html?category=number-plates'">
+    <img src="bold-style-plate.png" alt="Number Plates">
     <span>NUMBER PLATES</span>
   </button>
 
-  <button class="filter category-card" data-filter="pcr-light">
-    <img src="pcr-light.png" alt="">
+  <button class="category-card" type="button"
+    onclick="window.location.href='category.html?category=pcr-light'">
+    <img src="pcr-light.png" alt="PCR Light">
     <span>PCR LIGHT</span>
   </button>
 
-  <button class="filter category-card" data-filter="car-accessories">
-    <img src="metal-keychain.png" alt="">
+  <button class="category-card" type="button"
+    onclick="window.location.href='category.html?category=car-accessories'">
+    <img src="metal-keychain.png" alt="Car Accessories">
     <span>CAR ACCESSORIES</span>
   </button>
 
 </div>
+
       </div>
-      <div class="product-grid" id="productGrid">
-        <article class="product-card" data-name="Premium Matte Vinyl Stickers" data-category="vinyl-stickers" data-price="48" data-image="sticker-collection.png">
-          <a href="#contact" class="product-image" aria-label="View larger product image"><img src="sticker-collection.png" alt="Assorted matte vinyl stickers" loading="lazy"><span class="product-tag">BESTSELLER</span><span class="quick-add">VIEW DETAILS ↗</span></a>
-          <div class="product-info"><div><p class="product-category">VINYL / STICKERS</p><h3>Premium Matte Vinyl Stickers</h3></div><strong>₹48 <small>/ each</small></strong></div>
-          <p class="product-note">Bulk pricing available — the more you order, the less each sticker costs.</p>
-          <button class="add-button whatsapp-order" data-whatsapp-order="stickers">
-  ORDER ON WHATSAPP <span>↗</span>
-</button>
-        </article>
-        <article class="product-card" data-name="Premium Gel Decals" data-category="gel-decals" data-price="100" data-image="premium-gel-decals.png">
-          <a href="#contact" class="product-image"><img src="premium-gel-decals.png" alt="DBP CUSTOMS premium gel decal stickers" loading="lazy"><span class="quick-add">VIEW DETAILS ↗</span></a>
-          <div class="product-info"><div><p class="product-category">GEL / DECALS</p><h3>Premium Gel Decals</h3></div><strong>₹100 <small>/ each</small></strong></div>
-          <p class="product-note">Premium quality with no adhesive residue. Bulk prices available.</p>
-         <button class="add-button whatsapp-order" data-whatsapp-order="gel">
-  ORDER ON WHATSAPP <span>↗</span>
-</button>
-        </article>
-        <article class="product-card" data-name="PCR Light" data-category="pcr-light" data-price="899" data-image="pcr-light.png">
-          <a href="#contact" class="product-image"><img src="pcr-light.png" alt="PCR light shown inside a car" loading="lazy"><span class="product-tag">7 MODES</span><span class="quick-add">VIEW DETAILS ↗</span></a>
-          <div class="product-info"><div><p class="product-category">LIGHTING / ACCESSORY</p><h3>PCR Light</h3></div><strong>₹899</strong></div>
-          <p class="product-note">Easy to install. Seven modes with red, blue and white light options.</p>
-          <button class="add-button" data-add="pcr">ADD TO BAG <span>+</span></button>
-        </article>
      
-        <article class="product-card" data-name="AK47 Car Hanging" data-category="car-hangings" data-price="210" data-image="ak47-car-hanging.png">
-          <a href="#contact" class="product-image"><img src="ak47-car-hanging.png" alt="Black rifle-shaped car hanging accessory" loading="lazy"><span class="product-tag">TRENDING</span><span class="quick-add">VIEW DETAILS ↗</span></a>
-          <div class="product-info"><div><p class="product-category">INTERIOR / HANGING</p><h3>AK47 Car Hanging</h3></div><strong>₹210</strong></div>
-          <p class="product-note">AK47 CAR HANGING✨<br>TRENDING✅<br>*MAKES YOUR CAR INTERIOR LOOK PREMIUM*</p>
-          <button class="add-button" data-add="ak47">ADD TO BAG <span>+</span></button>
-        </article>
-        <article class="product-card" data-name="Customized Car Hanging" data-category="car-hangings" data-price="250" data-image="custom-jersey-keychain.png">
-          <a href="#contact" class="product-image"><img src="custom-jersey-keychain.png" alt="Customized car hanging product photo" loading="lazy"><span class="product-tag">CUSTOM MADE</span><span class="quick-add">PERSONALISE ↗</span></a>
-          <div class="product-info"><div><p class="product-category">CUSTOM / CAR HANGING</p><h3>Customized Car Hanging</h3></div><strong>₹250 <small>/ piece</small></strong></div>
-          <p class="product-note">GET YOUR NAME, LUCKY NUMBER OR CAR PLATE ON THIS CAR HANGING</p>
-          <button class="add-button" data-add="jersey">CUSTOMISE ON WHATSAPP <span>↗</span></button>
-        </article>
-       <article class="product-card" data-name="Magnetic Antenna Made in Taiwan" data-category="magnetic-antenna" data-price="2750" data-image="magnetic-antenna-new.png">
-          <a href="#contact" class="product-image"><img src="magnetic-antenna-new.png" alt="Magnetic antenna fitted to a vehicle" loading="lazy"><span class="product-tag">MADE IN TAIWAN 🇹🇼</span><span class="quick-add">VIEW DETAILS ↗</span></a>
-          <div class="product-info"><div><p class="product-category">EXTERIOR / ANTENNA</p><h3>Magnetic Antenna</h3></div><strong>₹2,750</strong></div>
-          <p class="product-note">MADE IN TAIWAN 🇹🇼<br>Height: 4.6 FT ↕️</p>
-          <button class="add-button" data-add="taiwanAntenna">ADD TO BAG <span>+</span></button>
-        </article>
-        <article class="product-card" data-name="Slim Font Plate" data-category="number-plates" data-price="1420" data-image="slim-font-plate.png">
-          <a href="#contact" class="product-image"><img src="slim-font-plate.png" alt="Slim font vehicle number plate" loading="lazy"><span class="quick-add">VIEW DETAILS ↗</span></a>
-          <div class="product-info"><div><p class="product-category">NUMBER PLATES</p><h3>Slim Font Plate</h3></div><strong>₹1,420 <small>/ pair</small></strong></div>
-          <p class="product-note">Price is for one pair.</p>
-          <button class="add-button" data-add="slimPlate">ADD TO BAG <span>+</span></button>
-        </article>
-        <article class="product-card" data-name="HSRP Style Plate" data-category="number-plates" data-price="1420" data-image="hsrp-style-plate.png">
-          <a href="#contact" class="product-image"><img src="hsrp-style-plate.png" alt="HSRP-style vehicle number plate" loading="lazy"><span class="product-tag">✓ STYLE</span><span class="quick-add">VIEW DETAILS ↗</span></a>
-          <div class="product-info"><div><p class="product-category">NUMBER PLATES</p><h3>HSRP Style Plate</h3></div><strong>₹1,420 <small>/ pair</small></strong></div>
-          <p class="product-note">Price is for one pair.</p>
-          <button class="add-button" data-add="hsrpPlate">ADD TO BAG <span>+</span></button>
-        </article>
-        <article class="product-card" data-name="BOLD Style Plate" data-category="number-plates" data-price="1420" data-image="bold-style-plate.png">
-
-  <a href="#contact" class="product-image">
-    <img src="bold-style-plate.png" alt="BOLD Style vehicle number plate pair" loading="lazy">
-    <span class="product-tag">BOLD STYLE</span>
-    <span class="quick-add">VIEW DETAILS ↗</span>
-  </a>
-
-  <div class="product-info">
-    <div>
-      <p class="product-category">NUMBER PLATES</p>
-      <h3>BOLD Style Plate</h3>
-    </div>
-    <strong>₹1,420 <small>/ pair</small></strong>
-  </div>
-
-  <p class="product-note">Bold-style number plates. Price is for one pair.</p>
-
-  <button class="add-button" data-add="boldPlate">ADD TO BAG <span>+</span></button>
-        </article>
-                  <article class="product-card" data-name="Metal Keychain" data-category="car-accessories" data-price="490" data-image="metal-keychain.png">
-          <a href="#contact" class="product-image">
-            <img src="metal-keychain.png" alt="Metal keychain" loading="lazy">
-            <span class="quick-add">VIEW DETAILS ↗</span>
-          </a>
-          <div class="product-info">
-            <div>
-              <p class="product-category">KEYCHAINS</p>
-              <h3>Metal Keychain</h3>
-            </div>
-            <strong>₹490 <small>/ each</small></strong>
-          </div>
-          <p class="product-note">Premium metal keychain.</p>
-          <button class="add-button" data-add="metalKeychain">ADD TO BAG <span>+</span></button>
-        </article>
-
-        <article class="product-card" data-name="Heavy Quality Metal Logos" data-category="car-accessories" data-price="950" data-image="heavy-metal-logos.png">
-          <a href="#contact" class="product-image">
-            <img src="heavy-metal-logos.png" alt="Heavy quality metal logos and emblems" loading="lazy">
-            <span class="quick-add">VIEW DETAILS ↗</span>
-          </a>
-          <div class="product-info">
-            <div>
-              <p class="product-category">METAL LOGOS</p>
-              <h3>Heavy Quality Metal Logos</h3>
-            </div>
-            <strong>₹950</strong>
-          </div>
-          <p class="product-note">Heavy quality metal logos and emblems.</p>
-          <button class="add-button" data-add="heavyMetalLogos">ADD TO BAG <span>+</span></button>
-        </article>
-<!-- NON MAGNETIC NAGOYA ANTENNA -->
-<article class="product-card"
-         data-name="Non Magnetic Nagoya Antenna"
-         data-category="magnetic-antenna"
-         data-price="2450"
-         data-image="non-magnetic-nagoya-antenna.png">
-
-  <a href="#contact" class="product-image"
-     aria-label="View Non Magnetic Nagoya Antenna">
-    <img src="non-magnetic-nagoya-antenna.png"
-         alt="Non Magnetic Nagoya Antenna with mounting accessories"
-         loading="lazy">
-
-    <span class="product-tag">HEAVY QUALITY</span>
-    <span class="quick-add">VIEW DETAILS ↗</span>
-  </a>
-
-  <div class="product-info">
-    <div>
-      <p class="product-category">EXTERIOR / ANTENNA</p>
-      <h3>Non Magnetic Nagoya Antenna</h3>
-    </div>
-
-    <strong>₹2,450</strong>
-  </div>
-
-  <p class="product-note">
-    NON MAGNETIC NAGOYA ANTENNA<br>
-    HEAVY QUALITY ✅
-  </p>
-
-  <button class="add-button" data-add="nagoyaAntenna">
-    ADD TO BAG <span>+</span>
-  </button>
-
-</article>
-<!-- END NON MAGNETIC NAGOYA ANTENNA -->
-      </div>
       <p class="empty-state" id="emptyState" hidden>No products found. Try another search.</p>
     </section>
 
