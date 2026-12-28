@@ -377,215 +377,263 @@
     </div>
   </div>
 
-  <script>
-    const WHATSAPP_NUMBER = "919592400575";
 
-    const products = {
-      stickers: {
-        name: "Premium Matte Vinyl Stickers",
-        price: 48,
-        image: "sticker-collection.png",
-        label: "VINYL / STICKERS",
-        unit: "each",
-        note: "Premium matte vinyl stickers. Bulk pricing available."
-      },
+<script>
+  const WHATSAPP_NUMBER = "919592400575";
+  const DBP_CART_KEY = "dbp_customs_cart";
 
-      gel: {
-        name: "Premium Gel Decals",
-        price: 100,
-        image: "premium-gel-decals.png",
-        label: "GEL / DECALS",
-        unit: "each",
-        note: "Premium quality gel decals. Bulk prices available."
-      },
+  const products = {
+    stickers: {
+      name: "Premium Matte Vinyl Stickers",
+      price: 48,
+      image: "sticker-collection.png",
+      label: "VINYL / STICKERS",
+      unit: "each",
+      note: "Premium matte vinyl stickers. Bulk pricing available.",
+      whatsapp: true
+    },
 
-      taiwanAntenna: {
-        name: "Magnetic Antenna",
-        price: 2750,
-        image: "magnetic-antenna-new.png",
-        label: "EXTERIOR / ANTENNA",
-        unit: "each",
-        note: "Made in Taiwan. Height: 4.6 FT."
-      },
+    gel: {
+      name: "Premium Gel Decals",
+      price: 100,
+      image: "premium-gel-decals.png",
+      label: "GEL / DECALS",
+      unit: "each",
+      note: "Premium quality gel decals. Bulk prices available.",
+      whatsapp: true
+    },
 
-      nagoyaAntenna: {
-        name: "Non Magnetic Nagoya Antenna",
-        price: 2450,
-        image: "non-magnetic-nagoya-antenna.png",
-        label: "EXTERIOR / ANTENNA",
-        unit: "each",
-        note: "Non-magnetic Nagoya antenna."
-      },
+    taiwanAntenna: {
+      name: "Magnetic Antenna",
+      price: 2750,
+      image: "magnetic-antenna-new.png",
+      label: "EXTERIOR / ANTENNA",
+      unit: "each",
+      note: "Made in Taiwan. Height: 4.6 FT."
+    },
 
-      ak47: {
-        name: "AK47 Car Hanging",
-        price: 210,
-        image: "ak47-car-hanging.png",
-        label: "INTERIOR / HANGING",
-        unit: "each",
-        note: "A distinctive accessory for your car interior."
-      },
+    nagoyaAntenna: {
+      name: "Non Magnetic Nagoya Antenna",
+      price: 2450,
+      image: "non-magnetic-nagoya-antenna.png",
+      label: "EXTERIOR / ANTENNA",
+      unit: "each",
+      note: "Non-magnetic Nagoya antenna."
+    },
 
-      jersey: {
-        name: "Customized Car Hanging",
-        price: 250,
-        image: "custom-jersey-keychain.png",
-        label: "CUSTOM / CAR HANGING",
-        unit: "piece",
-        note: "Add your name, lucky number or car plate."
-      },
+    ak47: {
+      name: "AK47 Car Hanging",
+      price: 210,
+      image: "ak47-car-hanging.png",
+      label: "INTERIOR / HANGING",
+      unit: "each",
+      note: "A distinctive accessory for your car interior."
+    },
 
-      slimPlate: {
-        name: "Slim Font Plate",
-        price: 1420,
-        image: "slim-font-plate.png",
-        label: "NUMBER PLATES",
-        unit: "pair",
-        note: "Price is for one pair."
-      },
+    jersey: {
+      name: "Customized Car Hanging",
+      price: 250,
+      image: "custom-jersey-keychain.png",
+      label: "CUSTOM / CAR HANGING",
+      unit: "piece",
+      note: "Add your name, lucky number or car plate.",
+      whatsapp: true
+    },
 
-      hsrpPlate: {
-        name: "HSRP Style Plate",
-        price: 1420,
-        image: "hsrp-style-plate.png",
-        label: "NUMBER PLATES",
-        unit: "pair",
-        note: "Price is for one pair."
-      },
+    slimPlate: {
+      name: "Slim Font Plate",
+      price: 1420,
+      image: "slim-font-plate.png",
+      label: "NUMBER PLATES",
+      unit: "pair",
+      note: "Price is for one pair."
+    },
 
-      boldPlate: {
-        name: "BOLD Style Plate",
-        price: 1420,
-        image: "bold-style-plate.png",
-        label: "NUMBER PLATES",
-        unit: "pair",
-        note: "Price is for one pair."
-      },
+    hsrpPlate: {
+      name: "HSRP Style Plate",
+      price: 1420,
+      image: "hsrp-style-plate.png",
+      label: "NUMBER PLATES",
+      unit: "pair",
+      note: "Price is for one pair."
+    },
 
-      pcr: {
-        name: "PCR Light",
-        price: 899,
-        image: "pcr-light.png",
-        label: "LIGHTING / ACCESSORY",
-        unit: "each",
-        note: "Seven lighting modes."
-      },
+    boldPlate: {
+      name: "BOLD Style Plate",
+      price: 1420,
+      image: "bold-style-plate.png",
+      label: "NUMBER PLATES",
+      unit: "pair",
+      note: "Price is for one pair."
+    },
 
-      metalKeychain: {
-        name: "Metal Keychain",
-        price: 490,
-        image: "metal-keychain.png",
-        label: "CAR ACCESSORIES",
-        unit: "each",
-        note: "Metal keychain."
-      },
+    pcr: {
+      name: "PCR Light",
+      price: 899,
+      image: "pcr-light.png",
+      label: "LIGHTING / ACCESSORY",
+      unit: "each",
+      note: "Seven lighting modes."
+    },
 
-      heavyMetalLogos: {
-        name: "Heavy Quality Metal Logos",
-        price: 950,
-        image: "heavy-metal-logos.png",
-        label: "CAR ACCESSORIES",
-        unit: "each",
-        note: "Heavy quality metal logos."
-      }
-    };
+    metalKeychain: {
+      name: "Metal Keychain",
+      price: 490,
+      image: "metal-keychain.png",
+      label: "CAR ACCESSORIES",
+      unit: "each",
+      note: "Metal keychain.",
+      whatsapp: true
+    },
 
-    const categories = {
-      "vinyl-stickers": {
-        title: "VINYL STICKERS",
-        description: "Premium matte vinyl stickers for your ride.",
-        products: ["stickers"],
-        whatsapp: true
-      },
+    heavyMetalLogos: {
+      name: "Heavy Quality Metal Logos",
+      price: 950,
+      image: "heavy-metal-logos.png",
+      label: "CAR ACCESSORIES",
+      unit: "each",
+      note: "Heavy quality metal logos."
+    }
+  };
 
-      "gel-decals": {
-        title: "GEL DECALS",
-        description: "Premium gel decals for your vehicle.",
-        products: ["gel"],
-        whatsapp: true
-      },
+  const categories = {
+    "vinyl-stickers": {
+      title: "VINYL STICKERS",
+      description: "Premium matte vinyl stickers for your ride.",
+      products: ["stickers"]
+    },
 
-      "magnetic-antenna": {
-        title: "MAGNETIC ANTENNA",
-        description: "Explore our magnetic and Nagoya antennas.",
-        products: ["taiwanAntenna", "nagoyaAntenna"]
-      },
+    "gel-decals": {
+      title: "GEL DECALS",
+      description: "Premium gel decals for your vehicle.",
+      products: ["gel"]
+    },
 
-      "car-hangings": {
-        title: "CAR HANGINGS",
-        description: "Personalise your car interior.",
-        products: ["ak47", "jersey"]
-      },
+    "magnetic-antenna": {
+      title: "MAGNETIC ANTENNA",
+      description: "Explore our magnetic and Nagoya antennas.",
+      products: ["taiwanAntenna", "nagoyaAntenna"]
+    },
 
-      "number-plates": {
-        title: "NUMBER PLATES",
-        description: "Choose your preferred number plate style.",
-        products: ["slimPlate", "hsrpPlate", "boldPlate"]
-      },
+    "car-hangings": {
+      title: "CAR HANGINGS",
+      description: "Personalise your car interior.",
+      products: ["ak47", "jersey"]
+    },
 
-      "pcr-light": {
-        title: "PCR LIGHT",
-        description: "Explore our car lighting collection.",
-        products: ["pcr"]
-      },
+    "number-plates": {
+      title: "NUMBER PLATES",
+      description: "Choose your preferred number plate style.",
+      products: ["slimPlate", "hsrpPlate", "boldPlate"]
+    },
 
-      "car-accessories": {
-        title: "CAR ACCESSORIES",
-        description: "Discover more details for your vehicle.",
-        products: ["metalKeychain", "heavyMetalLogos"]
-      }
-    };
+    "pcr-light": {
+      title: "PCR LIGHT",
+      description: "Explore our car lighting collection.",
+      products: ["pcr"]
+    },
 
-    const params = new URLSearchParams(window.location.search);
-    const categoryKey = params.get("category");
-    const selectedCategory = categories[categoryKey];
+    "car-accessories": {
+      title: "CAR ACCESSORIES",
+      description: "Discover more details for your vehicle.",
+      products: ["metalKeychain", "heavyMetalLogos"]
+    }
+  };
 
-    const productContainer = document.getElementById("categoryProducts");
-    const title = document.getElementById("categoryTitle");
-    const description = document.getElementById("categoryDescription");
+  // Load the same cart used by the homepage.
+  function loadDBPCart() {
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem(DBP_CART_KEY) || "[]"
+      );
 
-    document.getElementById("categoryYear").textContent =
-      new Date().getFullYear();
+      if (!Array.isArray(saved)) return [];
 
-    let bag = [];
+      return saved
+        .filter(item =>
+          item &&
+          typeof item.id === "string" &&
+          Number.isFinite(Number(item.qty)) &&
+          Number(item.qty) > 0 &&
+          products[item.id] &&
+          !products[item.id].whatsapp
+        )
+        .map(item => ({
+          id: item.id,
+          qty: Number(item.qty)
+        }));
 
-    function money(value) {
-      return "₹" + Number(value).toLocaleString("en-IN");
+    } catch (error) {
+      return [];
+    }
+  }
+
+  let bag = loadDBPCart();
+
+  function saveDBPCart() {
+    localStorage.setItem(
+      DBP_CART_KEY,
+      JSON.stringify(bag)
+    );
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const categoryKey = params.get("category");
+  const selectedCategory = categories[categoryKey];
+
+  const productContainer = document.getElementById("categoryProducts");
+  const title = document.getElementById("categoryTitle");
+  const description = document.getElementById("categoryDescription");
+
+  document.getElementById("categoryYear").textContent =
+    new Date().getFullYear();
+
+  function money(value) {
+    return "₹" + Number(value).toLocaleString("en-IN");
+  }
+
+  function renderProducts() {
+    if (!selectedCategory) {
+      title.textContent = "CATEGORY NOT FOUND";
+      description.textContent =
+        "Please return to the shop and select a category.";
+
+      productContainer.innerHTML = `
+        <div class="category-empty">
+          <p>This category could not be found.</p>
+          <a href="index.html#shop">RETURN TO SHOP →</a>
+        </div>
+      `;
+
+      return;
     }
 
-    function renderProducts() {
-      if (!selectedCategory) {
-        title.textContent = "CATEGORY NOT FOUND";
-        description.textContent = "Please return to the shop and select a category.";
-        productContainer.innerHTML = `
-          <div class="category-empty">
-            <p>This category could not be found.</p>
-            <a href="index.html#shop">RETURN TO SHOP →</a>
-          </div>
-        `;
-        return;
-      }
+    title.textContent = selectedCategory.title;
+    description.textContent = selectedCategory.description;
 
-      title.textContent = selectedCategory.title;
-      description.textContent = selectedCategory.description;
-
-      productContainer.innerHTML = selectedCategory.products.map(id => {
+    productContainer.innerHTML =
+      selectedCategory.products.map(id => {
         const product = products[id];
 
-        const action = selectedCategory.whatsapp
-          ? `<a class="category-action whatsapp"
-                href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                  "Hi DBP CUSTOMS! I'd like to order " +
-                  product.name + " at " + money(product.price) +
-                  " per " + product.unit + ". Please share the ordering details."
-                )}"
-                target="_blank"
-                rel="noopener">
-                ORDER ON WHATSAPP ↗
-             </a>`
-          : `<button class="category-action" data-add="${id}">
-                ADD TO BAG +
-             </button>`;
+        const action = product.whatsapp
+          ? `
+            <a class="category-action whatsapp"
+               href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                 "Hi DBP CUSTOMS! I'd like to order " +
+                 product.name + " at " + money(product.price) +
+                 " per " + product.unit +
+                 ". Please share the ordering details."
+               )}"
+               target="_blank"
+               rel="noopener">
+              ORDER ON WHATSAPP ↗
+            </a>
+          `
+          : `
+            <button class="category-action" data-add="${id}">
+              ADD TO BAG +
+            </button>
+          `;
 
         return `
           <article class="category-product">
@@ -611,114 +659,132 @@
           </article>
         `;
       }).join("");
-    }
+  }
 
-    function renderBag() {
-      const count = bag.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById("bagCount").textContent = count;
+  function renderBag() {
+    const count = bag.reduce(
+      (sum, item) => sum + item.qty,
+      0
+    );
 
-      const items = document.getElementById("bagItems");
+    document.getElementById("bagCount").textContent = count;
 
-      if (bag.length === 0) {
-        items.innerHTML = "<p>Your bag is empty.</p>";
-      } else {
-        items.innerHTML = bag.map(item => {
-          const product = products[item.id];
+    const items = document.getElementById("bagItems");
 
-          return `
-            <div class="category-bag-line">
-              <div>
-                <strong>${product.name}</strong>
-                <p>${money(product.price)} × ${item.qty}</p>
-              </div>
-
-              <div>
-                <strong>${money(product.price * item.qty)}</strong>
-                <br>
-                <button data-remove="${item.id}">REMOVE</button>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      const subtotal = bag.reduce((sum, item) => {
-        return sum + products[item.id].price * item.qty;
-      }, 0);
-
-      document.getElementById("bagSubtotal").textContent = money(subtotal);
-
-      items.querySelectorAll("[data-remove]").forEach(button => {
-        button.addEventListener("click", () => {
-          bag = bag.filter(item => item.id !== button.dataset.remove);
-          renderBag();
-        });
-      });
-    }
-
-    productContainer.addEventListener("click", event => {
-      const button = event.target.closest("[data-add]");
-      if (!button) return;
-
-      const id = button.dataset.add;
-      const existing = bag.find(item => item.id === id);
-
-      if (existing) {
-        existing.qty++;
-      } else {
-        bag.push({ id, qty: 1 });
-      }
-
-      renderBag();
-
-      document.getElementById("bagPanel").classList.add("open");
-    });
-
-    document.getElementById("bagOpen").addEventListener("click", () => {
-      document.getElementById("bagPanel").classList.add("open");
-    });
-
-    document.getElementById("bagClose").addEventListener("click", () => {
-      document.getElementById("bagPanel").classList.remove("open");
-    });
-
-    document.getElementById("bagPanel").addEventListener("click", event => {
-      if (event.target.id === "bagPanel") {
-        event.currentTarget.classList.remove("open");
-      }
-    });
-
-    document.getElementById("bagCheckout").addEventListener("click", () => {
-      if (bag.length === 0) {
-        alert("Your bag is empty.");
-        return;
-      }
-
-      const subtotal = bag.reduce((sum, item) => {
-        return sum + products[item.id].price * item.qty;
-      }, 0);
-
-      const lines = bag.map(item => {
+    if (bag.length === 0) {
+      items.innerHTML = "<p>Your bag is empty.</p>";
+    } else {
+      items.innerHTML = bag.map(item => {
         const product = products[item.id];
-        return `${product.name} x ${item.qty} — ${money(product.price * item.qty)}`;
-      });
 
-      const message =
-        "Hi DBP CUSTOMS! I'd like to place an order:\n\n" +
-        lines.join("\n") +
-        "\n\nSubtotal: " + money(subtotal) +
-        "\nPlease confirm availability, shipping charges and payment options.";
+        return `
+          <div class="category-bag-line">
+            <div>
+              <strong>${product.name}</strong>
+              <p>${money(product.price)} × ${item.qty}</p>
+            </div>
 
-      window.open(
-        "https://wa.me/" + WHATSAPP_NUMBER +
-        "?text=" + encodeURIComponent(message),
-        "_blank"
-      );
+            <div>
+              <strong>${money(product.price * item.qty)}</strong>
+              <br>
+              <button data-remove="${item.id}">REMOVE</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const subtotal = bag.reduce((sum, item) => {
+      return sum + products[item.id].price * item.qty;
+    }, 0);
+
+    document.getElementById("bagSubtotal").textContent =
+      money(subtotal);
+  }
+
+  // Add products to the shared cart.
+  productContainer.addEventListener("click", event => {
+    const button = event.target.closest("[data-add]");
+
+    if (!button) return;
+
+    const id = button.dataset.add;
+    const existing = bag.find(item => item.id === id);
+
+    if (existing) {
+      existing.qty++;
+    } else {
+      bag.push({ id, qty: 1 });
+    }
+
+    saveDBPCart();
+    renderBag();
+
+    document.getElementById("bagPanel").classList.add("open");
+  });
+
+  // Remove products from the shared cart.
+  document.getElementById("bagItems").addEventListener("click", event => {
+    const button = event.target.closest("[data-remove]");
+
+    if (!button) return;
+
+    const id = button.dataset.remove;
+
+    bag = bag.filter(item => item.id !== id);
+
+    saveDBPCart();
+    renderBag();
+  });
+
+  document.getElementById("bagOpen").addEventListener("click", () => {
+    document.getElementById("bagPanel").classList.add("open");
+  });
+
+  document.getElementById("bagClose").addEventListener("click", () => {
+    document.getElementById("bagPanel").classList.remove("open");
+  });
+
+  document.getElementById("bagPanel").addEventListener("click", event => {
+    if (event.target.id === "bagPanel") {
+      event.currentTarget.classList.remove("open");
+    }
+  });
+
+  // Checkout the products in the shared bag.
+  document.getElementById("bagCheckout").addEventListener("click", () => {
+    if (bag.length === 0) {
+      alert("Your bag is empty.");
+      return;
+    }
+
+    const subtotal = bag.reduce((sum, item) => {
+      return sum + products[item.id].price * item.qty;
+    }, 0);
+
+    const lines = bag.map(item => {
+      const product = products[item.id];
+
+      return `${product.name} x ${item.qty} — ${money(product.price * item.qty)}`;
     });
 
-    renderProducts();
-    renderBag();
-  </script>
+    const message =
+      "Hi DBP CUSTOMS! I'd like to place an order:\n\n" +
+      lines.join("\n") +
+      "\n\nSubtotal: " + money(subtotal) +
+      "\nPlease confirm availability, shipping charges and payment options.";
+
+    window.open(
+      "https://wa.me/" + WHATSAPP_NUMBER +
+      "?text=" + encodeURIComponent(message),
+      "_blank"
+    );
+  });
+
+  renderProducts();
+  renderBag();
+</script>
+
 
 </body>
 </html>
