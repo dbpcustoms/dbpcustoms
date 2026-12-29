@@ -160,6 +160,24 @@
     .category-action:hover {
       background: #444;
     }
+    /* MAGNETIC EFFECT FOR PRODUCT BUTTONS */
+
+.category-action {
+  will-change: transform;
+  transition:
+    transform .18s ease,
+    background .2s ease;
+}
+
+.category-action.magnetic-active {
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-action {
+    transition: none !important;
+  }
+}
 
     .category-action.whatsapp {
       background: #16834a;
@@ -850,8 +868,56 @@
     );
   });
 
-  renderProducts();
-  renderBag();
+ // MAGNETIC EFFECT FOR ADD TO BAG AND WHATSAPP BUTTONS
+
+function initCategoryMagnetic() {
+
+  const magneticButtons = document.querySelectorAll(
+    ".category-action"
+  );
+
+  magneticButtons.forEach(button => {
+
+    button.addEventListener("pointermove", event => {
+
+      // Only activate the effect with a mouse.
+      if (event.pointerType !== "mouse") return;
+
+      const rect = button.getBoundingClientRect();
+
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      let moveX = (event.clientX - centerX) * 0.12;
+      let moveY = (event.clientY - centerY) * 0.12;
+
+      // Keep the magnetic movement within 9 pixels.
+      moveX = Math.max(-9, Math.min(9, moveX));
+      moveY = Math.max(-9, Math.min(9, moveY));
+
+      button.style.transform =
+        `translate(${moveX}px, ${moveY}px)`;
+
+      button.classList.add("magnetic-active");
+
+    });
+
+    button.addEventListener("pointerleave", () => {
+
+      button.style.transform = "translate(0, 0)";
+
+      button.classList.remove("magnetic-active");
+
+    });
+
+  });
+
+}
+
+// Load products and activate magnetic buttons.
+renderProducts();
+initCategoryMagnetic();
+renderBag();
 </script>
 
 
