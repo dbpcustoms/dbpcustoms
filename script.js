@@ -400,47 +400,32 @@ if (heroVideo && heroBrandReveal) {
 
 
 
-
-
-// Stronger magnetic cursor response: buttons begin attracting the pointer
-// before it reaches them, with a smooth pull from a wider distance.
+// DBP CUSTOMS — Magnetic button effect
 (() => {
-  const selectors = '.site-header nav a[href="#shop"], .site-header nav a[href="#about"], .site-header nav a[href="#contact"], .add-button, .shipping-band .button, .text-link, #contactWhatsapp';
- const targets = [...document.querySelectorAll(selectors)];
+  const selectors = [
+    '.site-header nav a[href="#shop"]',
+    '.site-header nav a[href="#about"]',
+    '.site-header nav a[href="#contact"]',
+    '.add-button',
+    '.category-action',
+    '.shipping-band .button',
+    '.text-link',
+    '#contactWhatsapp',
+    '#cartOpen',
+    '#bagOpen'
+  ].join(',');
 
-const hasMouse = window.matchMedia(
-  '(hover: hover) and (pointer: fine)'
-).matches;
+  const targets = [...document.querySelectorAll(selectors)];
 
-if (!hasMouse) {
-  targets.forEach(target => {
-    target.addEventListener('touchstart', () => {
-      target.style.transition = 'transform 160ms ease';
-      target.style.transform = 'scale(1.04)';
-    }, { passive: true });
+  const hasMouse = window.matchMedia(
+    '(hover: hover) and (pointer: fine)'
+  ).matches;
 
-    const resetTouchAnimation = () => {
-      target.style.transform = '';
+  if (!hasMouse) return;
 
-      setTimeout(() => {
-        target.style.transition = '';
-      }, 180);
-    };
+  const defaultReach = 240;
+  const defaultStrength = 10;
 
-    target.addEventListener('touchend', resetTouchAnimation, {
-      passive: true
-    });
-
-    target.addEventListener('touchcancel', resetTouchAnimation, {
-      passive: true
-    });
-  });
-
-  return;
-}
-
-  const defaultReach = 240;       // Header buttons keep their current comfortable range.
-  const defaultStrength = 10;     // Restrained pull for the other buttons.
   targets.forEach(target => target.classList.add('magnetic-target'));
 
   let frame = null;
@@ -449,38 +434,51 @@ if (!hasMouse) {
 
   window.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse') return;
+
     pointerX = event.clientX;
     pointerY = event.clientY;
+
     if (frame) cancelAnimationFrame(frame);
+
     frame = requestAnimationFrame(() => {
       targets.forEach(target => {
         const rect = target.getBoundingClientRect();
+
         const dx = pointerX - (rect.left + rect.width / 2);
         const dy = pointerY - (rect.top + rect.height / 2);
+
         const distance = Math.hypot(dx, dy);
-        // Add to Bag gets a small boost so its attraction feels closer to the header links.
-        const isAddToBag = target.matches('.add-button');
-        const reach = isAddToBag ? 265 : defaultReach;
-        const maxStrength = isAddToBag ? 11 : defaultStrength;
+
+        const isShopAction = target.matches(
+          '.add-button, .category-action'
+        );
+
+        const reach = isShopAction ? 265 : defaultReach;
+        const maxStrength = isShopAction ? 11 : defaultStrength;
 
         if (distance >= reach) {
           target.style.transform = '';
           return;
         }
 
-        // Smoothly taper the attraction as the pointer gets farther away.
         const influence = 1 - distance / reach;
         const strength = influence * influence * maxStrength;
-        target.style.transform = `translate(${(dx / Math.max(distance, 1) * strength).toFixed(2)}px, ${(dy / Math.max(distance, 1) * strength).toFixed(2)}px)`;
+
+        target.style.transform =
+          `translate(${(dx / Math.max(distance, 1) * strength).toFixed(2)}px, ${(dy / Math.max(distance, 1) * strength).toFixed(2)}px)`;
       });
     });
   }, { passive: true });
 
   window.addEventListener('blur', () => {
     if (frame) cancelAnimationFrame(frame);
-    targets.forEach(target => { target.style.transform = ''; });
+
+    targets.forEach(target => {
+      target.style.transform = '';
+    });
   });
 })();
+
 
 // Subtle, one-time scroll reveals for a polished editorial feel.
 // Elements stay hidden only until they approach the viewport; no large or bouncy motion.
