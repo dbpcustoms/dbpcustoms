@@ -2142,3 +2142,427 @@
     order: 2;
     width: 100%;
 }
+
+/* ==========================================
+   DBP CUSTOMS — PREMIUM GARAGE VISUAL UPGRADE
+   CSS ONLY — KEEP EXISTING HTML AND JS
+========================================== */
+
+#dbpCustomizer {
+  --dbp-red: #e51f38;
+  --dbp-red-light: #ff5268;
+  --dbp-panel: #111214;
+  --dbp-border: rgba(255,255,255,.12);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #303034;
+  border-radius: 5px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #282125 0%, transparent 48%),
+    linear-gradient(145deg, #151517, #080809 75%);
+  box-shadow:
+    0 25px 65px rgba(0,0,0,.32),
+    inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+/* Garage header */
+
+#dbpCustomizer .dbp-garage-top {
+  position: relative;
+  z-index: 2;
+  min-height: 48px;
+  padding: 15px 19px;
+  border-bottom: 1px solid var(--dbp-border);
+  background: linear-gradient(90deg, #171719, #101012);
+}
+
+#dbpCustomizer .dbp-garage-label {
+  color: #f5f5f5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+#dbpCustomizer .dbp-garage-number {
+  color: #77777c;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+/* Live status indicator */
+
+#dbpCustomizer .dbp-live-dot {
+  background: var(--dbp-red);
+  box-shadow: 0 0 9px var(--dbp-red);
+  animation: dbpPremiumPulse 1.8s infinite;
+}
+
+@keyframes dbpPremiumPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 9px var(--dbp-red);
+  }
+  50% {
+    opacity: .55;
+    box-shadow: 0 0 17px var(--dbp-red);
+  }
+}
+
+/* Garage environment */
+
+#dbpCustomizer .dbp-garage-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 75%, #343033 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 0%, #292529 0%, transparent 55%),
+    linear-gradient(180deg, #171719 0%, #0b0b0c 100%);
+  box-shadow: inset 0 -35px 65px rgba(0,0,0,.55);
+}
+
+/* Subtle garage wall texture */
+
+#dbpCustomizer .dbp-garage-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .18;
+  background:
+    linear-gradient(90deg,
+      transparent 49.8%,
+      rgba(255,255,255,.12) 50%,
+      transparent 50.2%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 48px,
+      rgba(255,255,255,.035) 49px,
+      transparent 50px
+    );
+}
+
+/* Floor */
+
+#dbpCustomizer .dbp-garage-floor {
+  opacity: .85;
+  background:
+    linear-gradient(180deg, transparent, rgba(255,255,255,.035)),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 75px,
+      rgba(255,255,255,.035) 76px,
+      transparent 77px
+    );
+}
+
+/* Garage lighting */
+
+#dbpCustomizer .dbp-garage-light {
+  opacity: .65;
+  filter: blur(24px);
+  transition: opacity .5s ease, filter .5s ease;
+}
+
+#dbpCustomizer .dbp-light-left {
+  background: radial-gradient(
+    ellipse,
+    rgba(229,31,56,.22),
+    transparent 70%
+  );
+}
+
+#dbpCustomizer .dbp-light-right {
+  background: radial-gradient(
+    ellipse,
+    rgba(255,255,255,.16),
+    transparent 70%
+  );
+}
+
+#dbpCustomizer .dbp-garage-scene.dbp-lights-on
+.dbp-garage-light {
+  opacity: 1;
+  filter: blur(15px);
+}
+
+/* Car appearance */
+
+#dbpCustomizer .dbp-car-svg {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+  filter:
+    drop-shadow(0 15px 14px rgba(0,0,0,.65))
+    drop-shadow(0 0 10px rgba(255,255,255,.07));
+  transform-origin: center center;
+  animation: dbpPremiumCarIdle 4s ease-in-out infinite;
+}
+
+@keyframes dbpPremiumCarIdle {
+  0%, 100% {
+    transform: translateY(3px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+#dbpCustomizer .dbp-car-body {
+  transition:
+    fill .4s ease,
+    stroke .4s ease,
+    filter .4s ease;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,.12));
+}
+
+#dbpCustomizer.dbp-paint-changing .dbp-car-body {
+  filter:
+    brightness(1.22)
+    drop-shadow(0 0 12px var(--dbp-car-color));
+}
+
+/* Wheels */
+
+#dbpCustomizer .dbp-car-svg circle,
+#dbpCustomizer .dbp-car-svg path {
+  transition:
+    fill .35s ease,
+    stroke .35s ease,
+    opacity .35s ease;
+}
+
+/* Neon */
+
+#dbpCustomizer.dbp-glow-on .dbp-car-underglow {
+  opacity: 1;
+  filter: blur(15px);
+  box-shadow:
+    0 0 20px var(--dbp-neon-color),
+    0 0 45px var(--dbp-neon-color);
+}
+
+/* Customization panel */
+
+#dbpCustomizer .dbp-customizer-controls {
+  position: relative;
+  z-index: 3;
+  border-top: 1px solid var(--dbp-border);
+  background:
+    linear-gradient(145deg, #171719, #101011);
+}
+
+#dbpCustomizer .dbp-control-group {
+  position: relative;
+  padding-bottom: 15px;
+  margin-bottom: 17px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+#dbpCustomizer .dbp-control-group:last-child {
+  border-bottom: none;
+}
+
+#dbpCustomizer .dbp-control-group h3,
+#dbpCustomizer .dbp-control-group h4 {
+  color: #f5f5f5;
+  letter-spacing: 1.4px;
+}
+
+/* Paint selection */
+
+#dbpCustomizer .dbp-paint {
+  position: relative;
+  border: 2px solid rgba(255,255,255,.14);
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.2),
+    0 4px 10px rgba(0,0,0,.3);
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+#dbpCustomizer .dbp-paint:hover {
+  transform: translateY(-3px);
+  border-color: #fff;
+}
+
+#dbpCustomizer .dbp-paint.active {
+  border-color: var(--dbp-red);
+  box-shadow:
+    0 0 0 3px rgba(229,31,56,.16),
+    0 0 17px rgba(229,31,56,.3);
+  transform: translateY(-2px);
+}
+
+/* Wheel buttons */
+
+#dbpCustomizer .dbp-option {
+  border: 1px solid #39393d;
+  background: linear-gradient(145deg, #222225, #141416);
+  color: #dedee0;
+  border-radius: 3px;
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    color .25s ease,
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+#dbpCustomizer .dbp-option:hover {
+  border-color: #77777d;
+  color: white;
+  transform: translateY(-2px);
+}
+
+#dbpCustomizer .dbp-option.active {
+  border-color: var(--dbp-red);
+  background:
+    linear-gradient(145deg, #35171d, #1c1013);
+  color: white;
+  box-shadow:
+    inset 0 0 15px rgba(229,31,56,.12),
+    0 0 13px rgba(229,31,56,.15);
+}
+
+/* Number plate input */
+
+#dbpCustomizer input {
+  border: 1px solid #3b3b40;
+  border-radius: 3px;
+  background: #09090a;
+  color: #fff;
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+#dbpCustomizer input:focus {
+  outline: none;
+  border-color: var(--dbp-red);
+  box-shadow: 0 0 0 3px rgba(229,31,56,.12);
+}
+
+/* Toggle buttons */
+
+#dbpCustomizer .dbp-toggle {
+  border: 1px solid #39393d;
+  background: linear-gradient(145deg, #222225, #141416);
+  color: #e8e8e8;
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease,
+    transform .2s ease;
+}
+
+#dbpCustomizer .dbp-toggle:hover {
+  border-color: #777;
+  transform: translateY(-2px);
+}
+
+#dbpCustomizer .dbp-toggle[aria-pressed="true"] {
+  border-color: var(--dbp-red);
+  background: linear-gradient(145deg, #35171d, #1b1013);
+  box-shadow: 0 0 15px rgba(229,31,56,.14);
+}
+
+/* Reset button */
+
+#dbpCustomizer .dbp-reset-button {
+  border: 1px solid #49494d;
+  background: transparent;
+  color: #eee;
+  transition: all .25s ease;
+}
+
+#dbpCustomizer .dbp-reset-button:hover {
+  border-color: var(--dbp-red);
+  background: var(--dbp-red);
+  color: #fff;
+  box-shadow: 0 5px 20px rgba(229,31,56,.2);
+}
+
+/* Build statistics */
+
+#dbpCustomizer .dbp-build-stats {
+  border: 1px solid #333338;
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse at top right, #25171b, transparent 55%),
+    linear-gradient(145deg, #18181a, #0d0d0e);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+#dbpCustomizer .dbp-progress-track {
+  height: 4px;
+  border-radius: 10px;
+  background: #333338;
+}
+
+#dbpCustomizer .dbp-progress-fill {
+  border-radius: 10px;
+  background: linear-gradient(90deg, #a90e24, #ff4058);
+  box-shadow: 0 0 12px rgba(229,31,56,.55);
+}
+
+/* Footer */
+
+#dbpCustomizer .dbp-garage-footer {
+  border-top: 1px solid var(--dbp-border);
+  background: #101011;
+}
+
+/* Smooth interactions */
+
+#dbpCustomizer button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+#dbpCustomizer button:focus-visible {
+  outline: 2px solid var(--dbp-red-light);
+  outline-offset: 3px;
+}
+
+/* Responsive polish */
+
+@media (max-width: 768px) {
+  #dbpCustomizer {
+    border-radius: 3px;
+  }
+
+  #dbpCustomizer .dbp-garage-top {
+    padding: 13px;
+  }
+
+  #dbpCustomizer .dbp-car-svg {
+    max-width: 100%;
+  }
+
+  #dbpCustomizer .dbp-customizer-controls {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  #dbpCustomizer .dbp-car-svg,
+  #dbpCustomizer .dbp-live-dot {
+    animation: none !important;
+  }
+
+  #dbpCustomizer *,
+  #dbpCustomizer *::before,
+  #dbpCustomizer *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
