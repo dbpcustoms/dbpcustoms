@@ -97,7 +97,22 @@
     .category-product:hover .category-product-image img {
       transform: scale(1.045);
     }
+/* PREMIUM CAR HANGINGS — TWO IMAGE GALLERY */
 
+.category-product-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  background: #e9e8e4;
+}
+
+.category-product-gallery img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: contain !important;
+  background: #e9e8e4;
+}
     .category-product-info {
       padding: 17px 5px 8px;
       display: flex;
@@ -635,22 +650,68 @@ gel07: {
       whatsapp: true
     },
 
-    heavyMetalLogos: {
-      name: "Heavy Quality Metal Logos",
-      price: 950,
-      image: "heavy-metal-logos.png",
-      label: "CAR ACCESSORIES",
-      unit: "each",
-      note: "Heavy quality metal logos."
-    }
+   
+heavyMetalLogos: {
+  name: "Heavy Quality Metal Logos",
+  price: 950,
+  image: "heavy-metal-logos.png",
+  label: "CAR ACCESSORIES",
+  unit: "each",
+  note: "Heavy quality metal logos."
+},
+
+punjabSticker: {
+  name: "Punjab University Inside Sticker",
+  price: 190,
+  image: "punjab-university-sticker.png",
+  label: "PREMIUM QUALITY",
+  unit: "each",
+  note: "Show your Punjab University pride with this premium-quality inside sticker, designed to add a distinctive touch to your vehicle.",
+  whatsapp: true
+},
+
+premiumHanging: {
+  name: "Premium Car Hangings",
+  price: 329,
+  images: [
+    "premium-car-hangings-1.png",
+    "premium-car-hangings-2.png"
+  ],
+  label: "PREMIUM INTERIOR ACCESSORIES",
+  unit: "each",
+  note: "Upgrade your car interior with distinctive premium hangings, featuring detailed designs and a stylish finish. A perfect addition to your personal space.",
+  whatsapp: true
+},
+
+indSquarePlate: {
+  name: "IND Square Plates",
+  price: 990,
+  oldPrice: 1100,
+  image: "ind-square-plates.png",
+  label: "PREMIUM NUMBER PLATES",
+  unit: "set",
+  note: "Give your vehicle a refined and distinctive appearance with premium IND square plates, designed to complement your car's styling.",
+  whatsapp: true
+},
+
+customNamePlate: {
+  name: "Customized Name Plates",
+  price: 999,
+  image: "customized-name-plates.png",
+  label: "PERSONALIZED / CUSTOM",
+  unit: "each",
+  note: "Make it uniquely yours. Get your preferred name, text or custom wording designed on a personalized number plate.",
+  whatsapp: true
+}
+
   };
 
   const categories = {
-    "vinyl-stickers": {
-      title: "VINYL STICKERS",
-      description: "Premium matte vinyl stickers for your ride.",
-      products: ["stickers"]
-    },
+   "vinyl-stickers": {
+  title: "VINYL STICKERS",
+  description: "Premium matte vinyl stickers for your ride.",
+  products: ["stickers", "punjabSticker"]
+},
 
    "gel-decals": {
   title: "GEL DECALS",
@@ -672,16 +733,16 @@ gel07: {
     },
 
     "car-hangings": {
-      title: "CAR HANGINGS",
-      description: "Personalise your car interior.",
-      products: ["ak47", "jersey"]
-    },
+  title: "CAR HANGINGS",
+  description: "Personalise your car interior with premium accessories.",
+  products: ["ak47", "jersey", "premiumHanging"]
+},
 
-    "number-plates": {
-      title: "NUMBER PLATES",
-      description: "Choose your preferred number plate style.",
-      products: ["slimPlate", "hsrpPlate", "boldPlate"]
-    },
+   "number-plates": {
+  title: "NUMBER PLATES",
+  description: "Explore premium and customized number plate designs.",
+  products: ["slimPlate", "hsrpPlate", "boldPlate", "indSquarePlate", "customNamePlate"]
+},
 
     "pcr-light": {
       title: "PCR LIGHT",
@@ -793,20 +854,35 @@ gel07: {
 
         return `
           <article class="category-product">
-            <div class="category-product-image">
-              <img src="${product.image}"
-                   alt="${product.name}"
-                   loading="lazy">
-            </div>
+           <div class="category-product-image ${product.images ? "category-product-gallery" : ""}">
+  ${
+    product.images
+      ? product.images.map((image, index) => `
+          <img src="${image}"
+               alt="${product.name} - Photo ${index + 1}"
+               loading="lazy">
+        `).join("")
+      : `
+          <img src="${product.image}"
+               alt="${product.name}"
+               loading="lazy">
+        `
+  }
+</div>
 
             <div class="category-product-info">
               <p class="category-product-label">${product.label}</p>
               <h2>${product.name}</h2>
 
-              <p class="category-product-price">
-                ${money(product.price)}
-                <small>/ ${product.unit}</small>
-              </p>
+             <p class="category-product-price">
+  ${
+    product.oldPrice
+      ? `<span style="text-decoration:line-through;color:#999;font-size:14px;font-weight:400;margin-right:7px;">${money(product.oldPrice)}</span>`
+      : ""
+  }
+  ${money(product.price)}
+  <small>/ ${product.unit}</small>
+</p>
 
               <p class="category-product-note">${product.note}</p>
 
